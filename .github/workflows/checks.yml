@@ -36,6 +36,10 @@ jobs:
           python setup_opencode.py --workspace . --dry-run
           python -m local_skills --list
           python -m local_skills --workspace . --client generic --dry-run
+          python -m local_skills --workspace . --client codex --skills shared-context code-review --tools linear playwright --reviewer coderabbit --dry-run
+          python -m local_skills --workspace . --client claude --dry-run
+          python -m local_skills --workspace . --client gemini --tools context7 --dry-run
+          python -m local_skills --workspace . --client codex --skills ui-ux-pro-max mobbin browser-testing --tools mobbin playwright --dry-run
       - name: No generated model/build data tracked
         run: test -z "$(git ls-files models runtime downloads logs build)"
 
@@ -60,4 +64,4 @@ jobs:
             }
           }
       - name: Python syntax only
-        run: python -m py_compile manage_models.py model_config.py model_router.py run_server.py setup_gpu.py context_planner.py setup_cline.py setup_opencode.py opencode_client.py local_skills/__init__.py local_skills/__main__.py examples/smoke_test_skills.py examples/smoke_test_opencode.py
+        run: python -m py_compile manage_models.py model_config.py model_router.py run_server.py setup_gpu.py context_planner.py setup_cline.py setup_opencode.py opencode_client.py local_skills/__init__.py local_skills/__main__.py local_skills/connections.py local_skills/rtk.py examples/smoke_test_skills.py examples/smoke_test_opencode.py

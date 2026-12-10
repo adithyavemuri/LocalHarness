@@ -3,7 +3,7 @@
   "model": "local/qwen3.5-4b",
   "enabled_providers": ["local"],
   "share": "disabled",
-  "instructions": [".agents/skills/*/SKILL.md"],
+  "instructions": [".localharness/skills.md"],
   "provider": {
     "local": {
       "npm": "@ai-sdk/openai-compatible",

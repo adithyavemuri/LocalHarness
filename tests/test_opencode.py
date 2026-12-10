@@ -54,7 +54,7 @@ class OpenCodeTests(unittest.TestCase):
         self.assertEqual(command[command.index("--dir") + 1], str(workspace))
         self.assertEqual(command[-2:], ["--", "--a literal user prompt"])
 
-    def test_model_switch_keeps_all_instructions_and_uses_selected_context(self):
+    def test_model_switch_keeps_skill_discovery_and_uses_selected_context(self):
         local_skills.install(self.root)
         for preset in ("qwen3.5-4b", "gemma4-e2b", "phi4-mini", "qwen3.8-27b"):
             with self.subTest(preset=preset), patch.object(opencode_client.shutil, "which", return_value=None):
@@ -62,7 +62,7 @@ class OpenCodeTests(unittest.TestCase):
                 self.assertEqual(config["model"], f"local/{preset}")
                 self.assertEqual(config["small_model"], f"local/{preset}")
                 self.assertEqual(config["enabled_providers"], ["local"])
-                self.assertEqual(len(config["instructions"]), len(local_skills.skill_names()))
+                self.assertEqual(config["instructions"], [str(self.root / ".localharness/skills.md")])
                 self.assertTrue(all(Path(path).is_file() for path in config["instructions"]))
                 provider = config["provider"]["local"]
                 self.assertEqual(provider["options"]["baseURL"], "http://127.0.0.1:19001/v1")

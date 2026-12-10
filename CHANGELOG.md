@@ -1,5 +1,27 @@
 # Changes
 
+## Combined-interface skills — unreleased
+
+- Added UI UX Pro Max with a pinned MIT-licensed offline search runtime, design
+  catalogs, source checksums and guidance for combined scientific/package UIs.
+- Added a Mobbin reference-workflow skill and optional MCP export for every client.
+- Excluded generated Python caches from skill exports; verified exported search,
+  design-token generation, existing-design preservation and Mobbin transports.
+- Kept Mobbin authentication and actual combined-UI implementation separate.
+
+## Universal skills and shared workflows — unreleased
+
+- Added Codex, Claude Code and Gemini CLI workspace exports, selected-skill
+  installation and optional project MCP configuration for Linear/Playwright/Context7.
+- Added shared-context, browser-testing, RTK and code-review workflows, a private
+  local handover template and an opt-in CodeRabbit pilot configuration.
+- Added explicit RTK Git-output filtering with raw execution, project directory
+  selection and preserved child exit status; no hooks or proxy setup.
+- Switched managed OpenCode to native skill discovery and on-demand body loading,
+  verified against the pinned client. OpenCode/Cline support remains available.
+- Kept new service authentication, reviewer enrollment and runtime downloads
+  separate from native skill export. New live service workflows are not benchmarked.
+
 ## LocalHarness rename — unreleased
 
 - Renamed the project from qwen-local to LocalHarness, including repository URLs,

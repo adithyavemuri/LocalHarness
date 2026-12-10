@@ -16,7 +16,6 @@ import urllib.request
 import zipfile
 
 from model_config import ROOT, selection, verify_file
-from local_skills import skill_names
 
 
 def release() -> tuple[str, dict]:
@@ -96,11 +95,10 @@ def ensure(dry_run: bool = False) -> Path:
 
 
 def configuration(workspace: Path, preset: str, base: str, contexts: dict[str, int]) -> dict:
-    skills = workspace.resolve() / ".agents/skills"
     config = {
         "$schema": "https://opencode.ai/config.json", "model": f"local/{preset}",
         "small_model": f"local/{preset}", "enabled_providers": ["local"], "share": "disabled",
-        "instructions": [str(skills / name / "SKILL.md") for name in skill_names()],
+        "instructions": [str(workspace.resolve() / ".localharness/skills.md")],
         "provider": {"local": {
             "npm": "@ai-sdk/openai-compatible", "name": "Package-local llama.cpp",
             "options": {"baseURL": base + "/v1"},

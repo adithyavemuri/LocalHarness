@@ -6,8 +6,15 @@
 implemented, but installation, model loading and browser switching have not
 been validated end to end on Windows. See [support status](SUPPORT.md).
 
-LocalHarness builds a pinned local `llama.cpp` runtime, downloads a selected model
-GGUF, and starts **OpenCode by default**, with shared local-model skills.
+LocalHarness provides a universal skill collection for **Codex, Claude Code,
+Gemini CLI, OpenCode and Cline**. Export skills without a local model server:
+
+```bash
+python3 -m local_skills --workspace /path/to/project --client codex
+```
+
+The optional local inference workflow builds a pinned `llama.cpp` runtime,
+downloads a selected GGUF, and starts **OpenCode by default** with the same skills.
 **Qwen3.5-4B Q4_K_M is the default model.** Cline remains supported.
 Linux and Windows x64 use the same model catalog and Python launcher.
 Runtime/download/client state remains inside this folder; skills are copied
@@ -82,11 +89,9 @@ file size and SHA-256, and the runtime source revision/commit. Read
 Only the selected model is downloaded. Preset availability does not mean its
 weights are installed. Neither setup nor the launcher deletes other weights.
 
-LocalHarness was previously named `qwen-local`. Existing checkouts can keep their
-current folder name; paths are resolved relative to the checkout. The old
-`start_qwen.sh` / `start_qwen.ps1` and `setup_qwen.sh` / `setup_qwen.ps1` commands
-forward to the LocalHarness commands with the same arguments. Existing `QWEN_*`
-environment variables remain supported for all catalog families.
+Use `LocalHarness/` as the checkout folder and `setup_localharness.*` /
+`start_localharness.*` as the script names. Older interfaces are listed in
+[compatibility notes](COMPATIBILITY.md); normal examples use the current names.
 GGUF conversions are published by the organizations listed above, not necessarily
 the original model developers. Model licenses are separate from this launcher's
 license. Gemma and Phi presets enable text chat only; no vision/audio projector
@@ -254,12 +259,16 @@ Press `Ctrl+C` to stop it.
 
 For a short operator-oriented version, see `BROWSER_GUIDE.md`.
 
-For local models with coding tools and reusable skills, use the optional
-[shared skills module](SKILLS.md). Its Graphify, Context7, Karpathy and
-Ian/Xiaohei adapters are shared across Qwen, Gemma and Phi, independently of
-model selection. [Cline setup](integrations/cline/README.md) is included; another
-agent client can use the generic skill bundles. OpenCode provides the default
-agent browser; the underlying llama.cpp browser remains text chat.
+The [shared skills module](SKILLS.md) includes Graphify, Context7, Karpathy,
+Ian/Xiaohei illustrations, shared context, browser testing, RTK, code review,
+UI UX Pro Max and Mobbin design references. The UI pack includes offline design
+search and combined-package interface guidance.
+Native Codex/Claude/Gemini exports support selected skills and optional Linear/
+Playwright/Mobbin MCP configuration, plus a CodeRabbit pilot. Skill instructions load
+on demand. [Cline setup](integrations/cline/README.md) remains available;
+OpenCode provides the default local agent browser. The underlying llama.cpp
+browser remains text chat. Tool binaries, authentication and service enrollment
+are separate from skill export.
 Start with `python3 -m local_skills --workspace /path/to/project --dry-run`, or
 add `--skills-workspace /path/to/project` to a model-manager launch.
 

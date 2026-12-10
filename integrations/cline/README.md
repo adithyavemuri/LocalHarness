@@ -40,13 +40,15 @@ the bundled rule into it and copy the other files manually. It never edits
 Files installed:
 
 ```text
-.agents/skills/{graphify,context7,karpathy-guidelines,ian-xiaohei-illustrations}/
+.agents/skills/<selected-skill>/
+.localharness/skills.md
 .clinerules/10-local-skills.md
+.clinerules/20-shared-workflows.md
 .cline/local-models.mcp.example.json
 ```
 
 Cline discovers workspace skills in `.agents/skills/`. Open its Skills tab
-(under the rules/workflows control) and enable the four skills. Start a fresh
+(under the rules/workflows control) and enable the relevant installed skills. Start a fresh
 task after installation; reload the VS Code window if discovery has not refreshed.
 Check for same-name skills in other supported directories: Cline may prefer
 those over this pack. Keep one intended version enabled. The installed Cline
@@ -82,6 +84,11 @@ context setting cannot resize the server. Avoid auto-approval changes during
 setup. See [Cline's provider guide](https://docs.cline.bot/provider-config/openai-compatible).
 
 ## Connect Graphify and Context7
+
+The pack now also includes shared-context, browser-testing, RTK, code-review,
+UI UX Pro Max and Mobbin skills. For optional Linear/Playwright/Mobbin configuration, selective installation and
+the reviewer pilot, see [the universal skill guide](../../SKILLS.md). Cline's
+additional `.cline/localharness.mcp.example.json` is also a manual-merge example.
 
 The copied `.cline/local-models.mcp.example.json` is a template, **not an
 automatically loaded workspace configuration**. In Cline, open MCP Servers →

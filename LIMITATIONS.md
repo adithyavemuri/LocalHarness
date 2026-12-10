@@ -45,11 +45,22 @@
 - The browser binds locally and provides chat only. It cannot inspect files,
   execute code, maintain GitHub, or call the WRF package.
 - The [shared skills module](SKILLS.md) uses OpenCode by default and retains
-  Cline support. Agent tools use the selected client's permissions; the plain
+  Cline support. Native Codex/Claude/Gemini skill exports are available without
+  a model server; authenticated sessions with those exports are not yet tested.
+  Agent tools use the selected client's permissions; the plain
   llama.cpp chat remains tool-free. Setup installs OpenCode, but not Graphify or
   an image backend, and cannot guarantee model compliance or native tool use.
   Context7 documentation retrieval requires an external service. Each model's
   tool support and the Cline workflow require separate validation.
+- Optional Linear/Playwright configuration needs client authorization and runtime
+  prerequisites. CodeRabbit needs separate GitHub App enrollment. RTK must be
+  installed explicitly; its savings on these repos have not been measured.
+  Shared issue records do not synchronize private agent conversations or lock
+  overlapping edits. On-demand discovery does not guarantee skill/tool execution.
+- UI UX Pro Max provides offline design recommendations, not validated interface
+  accessibility or scientific plots. Mobbin needs authorized account access and
+  network connectivity; its live workflow is untested. The UI skills do not
+  implement or launch a combined application.
 - A language model response is not evidence of correctness and must not replace
   deterministic source inspection or scientific validation.
 - This is a GitHub scripts project, not a pip-installable distribution or a

@@ -1,0 +1,19 @@
+# Optional pilot. Enroll the CodeRabbit GitHub App for the chosen repository.
+# Reference: https://docs.coderabbit.ai/reference/configuration (V2)
+language: en-US
+reviews:
+  profile: chill
+  auto_approvals:
+    enabled: false
+  auto_review:
+    enabled: false
+    labels:
+      - review-ready
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Report concrete defects with a trigger, consequence and source evidence.
+        Check changed interfaces against callers and tests. Preserve unrelated work.
+        For scientific code, check units, coordinate conventions, missing values,
+        numerical tolerances and period-versus-annual aggregation. Distinguish
+        software tests from executed simulations and physical validation.

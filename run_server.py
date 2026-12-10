@@ -125,7 +125,7 @@ def main() -> None:
     parser.add_argument("--prompt", help="Run one OpenCode request as JSON, then stop the owned server")
     parser.add_argument("--skills-workspace", "--workspace", type=Path,
                         help="Set up the shared skills module in this Cline/agent workspace before launch")
-    parser.add_argument("--skills-client", choices=("opencode", "cline", "generic"), default="opencode",
+    parser.add_argument("--skills-client", choices=local_skills.CLIENTS, default="opencode",
                         help="Integration for explicit workspace setup (default: opencode)")
     parser.add_argument("--threads", type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument("--backend", choices=("auto", "cpu", "vulkan"), default="auto",
@@ -161,14 +161,16 @@ def main() -> None:
             arguments.skills_client = arguments.client
         if arguments.skills_workspace:
             arguments.skills_workspace = arguments.skills_workspace.expanduser().resolve()
-            local_skills.install(arguments.skills_workspace, dry_run=True, client=arguments.skills_client)
+            installed = local_skills.installed_skill_names(arguments.skills_workspace, arguments.skills_client)
+            skills = (installed or None) if (arguments.skills_workspace / ".localharness/skills.md").is_file() else None
+            local_skills.install(arguments.skills_workspace, dry_run=True, client=arguments.skills_client, skills=skills)
             if arguments.skills_client == "opencode":
                 opencode_client.ensure(dry_run=arguments.dry_run)
             paths = local_skills.install(arguments.skills_workspace, arguments.dry_run,
-                                         client=arguments.skills_client)
+                                         client=arguments.skills_client, skills=skills)
             print(f"Shared skills: {'would copy' if arguments.dry_run else 'copied'} {len(paths)} new files "
                   f"for {arguments.skills_client} in {arguments.skills_workspace}", flush=True)
-            print("OpenCode loads the shared instructions automatically; see SKILLS.md." if
+            print("OpenCode discovers the installed skills and loads relevant instructions; see SKILLS.md." if
                   arguments.skills_client == "opencode" else
                   "Enable skills and configure the agent client's tools; see SKILLS.md.", flush=True)
         if arguments.setup_if_needed and not arguments.dry_run and not arguments.context_report:
