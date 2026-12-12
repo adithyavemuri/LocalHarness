@@ -18,6 +18,10 @@ validator. Use judgment for trivial changes.
 4. Define observable success criteria. For a bug, reproduce it; implement the
    fix and run the relevant checks. For a larger task, give a short plan with a
    verification step for each part. Report results and remaining limitations.
+5. Keep user-facing documentation in the same change: README introduction and
+   skill catalog, affected setup/options/examples, and changelog. Check the
+   documented commands. Include this requirement in authorized subagent tasks;
+   the parent verifies the combined code, documentation and test results.
 
 Do not claim that reading these guidelines proves compliance. Show the diff
 and verification evidence that support the result.

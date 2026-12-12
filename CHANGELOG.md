@@ -1,5 +1,22 @@
 # Changes
 
+## Complete project setup and documentation — unreleased
+
+- Promoted the full 14-skill catalog and per-skill dependencies to the README
+  introduction; added skill-creator, scoped untangle-codebase, Google Research
+  PaperOrchestra integration and the official OpenWorker harness-builder pack.
+- Added automatic pinned Graphify/MCP installation and local code-only graph
+  creation, plus Context7 remote registration, for selected skills in CLI setup.
+  Retained `--offline` and the offline Python installer API.
+- Linked shared guidelines into native client instructions, preserving existing
+  text; added parent/subagent obligations to update README/setup docs and tests.
+- Added `--exclude-skills` including previous-export removal and core MCP opt-outs,
+  remembered choices and managed OpenCode handling, and `--update` with retained
+  backups. Preserved unrelated JSON client settings
+  and credentials; conflicting servers/TOML still require manual resolution.
+- Kept host permissions, user instructions and client trust/approval controls
+  above project guidance. Skill loading does not guarantee tool use or code quality.
+
 ## Combined-interface skills — unreleased
 
 - Added UI UX Pro Max with a pinned MIT-licensed offline search runtime, design

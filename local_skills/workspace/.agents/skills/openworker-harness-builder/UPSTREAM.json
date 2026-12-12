@@ -1,0 +1,78 @@
+{
+  "repository": "https://github.com/andrewyng/openworker",
+  "commit": "7225ff4f73e7602c2b6fd33c71b1fb8241fb8b49",
+  "files": {
+    "SKILL.md": {
+      "source": "skills/openworker-harness-builder/SKILL.md",
+      "sha256": "0e65e6bf658f78c1dfd5aba5bdfa1a3ceff07ce722b4c278f3f94a712446be4a"
+    },
+    "agents/openai.yaml": {
+      "source": "skills/openworker-harness-builder/agents/openai.yaml",
+      "sha256": "010b2534e639839a25f5b92652d32992112c27958624274fbbb15761a4184639"
+    },
+    "assets/local-script/file-tools.mjs": {
+      "source": "skills/openworker-harness-builder/assets/local-script/file-tools.mjs",
+      "sha256": "010b37936d184ad878bc50f432404b02d17aa8b5125d287132c8d8172ee1c241"
+    },
+    "assets/local-script/organizer.mjs": {
+      "source": "skills/openworker-harness-builder/assets/local-script/organizer.mjs",
+      "sha256": "aca3e37a61b05796e87a5b13fab1120236c174f8bc05e8e6d3341528a0a89235"
+    },
+    "assets/railway/.dockerignore": {
+      "source": "skills/openworker-harness-builder/assets/railway/.dockerignore",
+      "sha256": "651d00f97c5b08b95f8687863b5f7e045ef89a0296d2287a85f28229e5212ecf"
+    },
+    "assets/railway/Dockerfile": {
+      "source": "skills/openworker-harness-builder/assets/railway/Dockerfile",
+      "sha256": "1a7cc5e65432f06f4f7df7e2468cb2334f9e11398a51928118e95a0546b5afce"
+    },
+    "references/approvals.md": {
+      "source": "skills/openworker-harness-builder/references/approvals.md",
+      "sha256": "5f71d464341f681f246dfdb01662ae0e5e39ae3cce37efbc3f924732ffb3f704"
+    },
+    "references/desktop.md": {
+      "source": "skills/openworker-harness-builder/references/desktop.md",
+      "sha256": "7da97fd95b1c24d189c52cb556742306a61fd224d01800c428d5df87dc4bfa92"
+    },
+    "references/local-script.md": {
+      "source": "skills/openworker-harness-builder/references/local-script.md",
+      "sha256": "67844c215c8330897fe922f63d33fbde2746763afa9a82115f4c587b0620821e"
+    },
+    "references/memory.md": {
+      "source": "skills/openworker-harness-builder/references/memory.md",
+      "sha256": "4789ed705dcc557b8eb7453b4a5253a83b2af0ced87426ff6b8dbf28cd854ded"
+    },
+    "references/observability.md": {
+      "source": "skills/openworker-harness-builder/references/observability.md",
+      "sha256": "8c7cc73661daa9e8bb6eb7d4d298b1f2da91d5464db3bde38569db80e8d81946"
+    },
+    "references/railway.md": {
+      "source": "skills/openworker-harness-builder/references/railway.md",
+      "sha256": "cd48f7997ffa92b0ba9f6df0bca018ffcbf827addc3dfb24273a69a2888ed024"
+    },
+    "references/runtime-options.md": {
+      "source": "skills/openworker-harness-builder/references/runtime-options.md",
+      "sha256": "98f43b85479e63dfac87cc94bb5d8f7fd9fe985102ff2e01e70ff3fe49b71948"
+    },
+    "references/sdk.md": {
+      "source": "skills/openworker-harness-builder/references/sdk.md",
+      "sha256": "edd5814acaa462f1e521db9081606d71d78a3d8872cdf973f4b4b5370d63e813"
+    },
+    "references/subagents.md": {
+      "source": "skills/openworker-harness-builder/references/subagents.md",
+      "sha256": "437becb3881704047c7b84e33e3a532c3a0f6de5ce8dd5dab8cc5df4e60f7868"
+    },
+    "references/tools.md": {
+      "source": "skills/openworker-harness-builder/references/tools.md",
+      "sha256": "4415c2fcd5c8dd51d28a89f0790897e5c016dc03f1cb42359346a87eef227f47"
+    },
+    "references/web.md": {
+      "source": "skills/openworker-harness-builder/references/web.md",
+      "sha256": "17358ab0c74b03d817a4bb8825bbe839bd1c043fc88497e1a6767417b175408d"
+    },
+    "LICENSE.txt": {
+      "source": "LICENSE",
+      "sha256": "b874c49d0408b72b87638e9cab1349c12d9525e924d2e625525095430b88f449"
+    }
+  }
+}

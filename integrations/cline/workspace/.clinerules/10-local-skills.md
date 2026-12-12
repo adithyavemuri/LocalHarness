@@ -2,6 +2,8 @@
 
 Use the installed skills through Cline's skill loader, or read their SKILL.md
 under `.agents/skills/` if the loader is unavailable. Load only relevant skills.
+Read `.localharness/skills.md` for shared project guidelines, documentation
+obligations and instructions to pass to authorized subagents.
 
 - Coding, review or refactoring: load `karpathy-guidelines` before editing.
 - Codebase architecture or dependencies: load `graphify`; query a graph for

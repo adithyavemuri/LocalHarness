@@ -8,6 +8,10 @@ description: Fetch current library or framework documentation with Context7 when
 Integration adapter for https://github.com/upstash/context7. Context7 is a
 documentation service, accessed through MCP here. Running inference locally
 does not make its documentation requests offline.
+Normal LocalHarness CLI setup registers its remote MCP endpoint for selected
+clients. There is no local Context7 runtime to download in this mode. Offline
+instruction export skips automatic registration; client trust/approval and
+network access are still required for actual documentation queries.
 
 1. Identify the library, relevant version and one specific API question.
 2. Use the connected Context7 library-resolution tool to obtain a library ID.

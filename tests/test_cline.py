@@ -35,7 +35,8 @@ class ClineInstallTests(unittest.TestCase):
                                      source.read_bytes())
         self.assertTrue(paths)
         self.assertEqual(setup_cline.install(self.workspace), [])
-        self.assertEqual(existing.read_text(), "Existing workspace instructions\n")
+        self.assertTrue(existing.read_text().startswith("Existing workspace instructions\n"))
+        self.assertEqual(existing.read_text().count("<!-- LocalHarness -->"), 1)
 
     def test_conflict_prevents_all_new_files(self):
         destination = self.workspace / ".clinerules/10-local-skills.md"

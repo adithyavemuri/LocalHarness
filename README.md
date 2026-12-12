@@ -6,12 +6,67 @@
 implemented, but installation, model loading and browser switching have not
 been validated end to end on Windows. See [support status](SUPPORT.md).
 
-LocalHarness provides a universal skill collection for **Codex, Claude Code,
-Gemini CLI, OpenCode and Cline**. Export skills without a local model server:
+LocalHarness is a portable collection of **14 agent skills**, shared project
+guidelines and project tool setup for **Codex, Claude Code, Gemini CLI,
+OpenCode and Cline**. It works with your existing agent; a local model is optional.
+Agents and authorized subagents receive guidance for scoped changes, dependency
+inspection, verification and keeping README/setup documentation current.
+
+## All included skills
+
+| Skill | What it provides | Runtime/service boundary |
+| --- | --- | --- |
+| `karpathy-guidelines` | Explicit assumptions, small changes, tests and documentation updates | Instructions |
+| `graphify` | Project architecture, dependencies and change-impact queries | Normal setup installs pinned Graphify/MCP and builds a local code graph |
+| `context7` | Current library/API documentation | Normal setup registers remote MCP; network/client approval required |
+| `untangle-codebase` | Coupling assessment and refactoring within the agreed scope | Adapted workflow; pinned original and licence included |
+| `skill-creator` | Create, maintain and validate reusable agent skills | Pinned upstream Python helpers/references; helpers need PyYAML |
+| `ian-xiaohei-illustrations` | Illustration planning, style and prompts | Actual generation requires an image backend |
+| `shared-context` | Decisions, ownership and agent handovers across repos | Optional Linear; local fallback is not synchronized |
+| `browser-testing` | Verify interactions, downloads and rendering | Separate browser/Playwright runtime |
+| `rtk` | Explicit command-output filtering and usage measurement | Separate RTK executable |
+| `code-review` | Evidence-backed review and finding triage | Optional CodeRabbit/Greptile service |
+| `ui-ux-pro-max` | Design systems, accessibility and scientific interface guidance | Pinned offline search scripts/catalogs included |
+| `mobbin` | Real interface and flow references | Optional authorized Mobbin MCP |
+| `paper-orchestra` | Research manuscript/evidence workflow for Google Research PaperOrchestra | Integration instructions; Google's engine and API services are separate |
+| `openworker-harness-builder` | Build applications with the OpenWorker harness SDK | Pinned official skill, references and examples; SDK/runtime are separate |
+
+## Set up your existing agent
+
+From this checkout, choose the project your agent actually opens:
 
 ```bash
-python3 -m local_skills --workspace /path/to/project --client codex
+python3 -m local_skills --workspace /path/to/project --client claude --dry-run
+python3 -m local_skills --workspace /path/to/project --client claude
+# Opt out of any skills (also removes their previous exported copies):
+python3 -m local_skills --workspace /path/to/project --client claude \
+  --exclude-skills paper-orchestra openworker-harness-builder mobbin
+# Or install only the skills you choose:
+python3 -m local_skills --workspace /path/to/project --client claude \
+  --skills karpathy-guidelines graphify context7 untangle-codebase
+# Export instructions without downloads, graph creation or automatic core MCP setup:
+python3 -m local_skills --workspace /path/to/project --client claude --offline
 ```
+
+Replace `claude` with `codex`, `gemini`, `opencode`, `cline` or `generic`.
+All skills are selected by default. `--skills` is an allowlist; `--exclude-skills`
+is an opt-out list. Neither installs the external PaperOrchestra/OpenWorker engines.
+Opt-outs are remembered for later setup runs in this project. To re-enable a
+skill, include it explicitly in `--skills`; other installed skills are retained.
+Normal setup automatically prepares Graphify and Context7 only when their skills
+are selected. Context7 uses a hosted endpoint, so it needs no local download.
+Claude receives `.claude/skills/`, project `.mcp.json` and a shared-policy import
+in `CLAUDE.md`. Restart Claude and approve its project servers; use `/mcp` to
+inspect connections. Cline/generic MCP files require manual activation.
+
+For an older export, add `--update`: changed bundled files are backed up under
+`.localharness/backups/`. Existing instruction text and unrelated JSON settings
+are retained. Conflicting server definitions, arbitrary Codex TOML and symlinked
+destinations require manual resolution. Opting out of Graphify/Context7 also
+removes their project MCP entries; it does not uninstall runtimes or affect
+global client settings. See [the full setup and verification guide](SKILLS.md).
+
+## Optional local models
 
 The optional local inference workflow builds a pinned `llama.cpp` runtime,
 downloads a selected GGUF, and starts **OpenCode by default** with the same skills.
@@ -28,8 +83,10 @@ to switch between them in the browser without restarting the server.
 
 ## Quick start
 
-Clone the repository. Python 3.10+ is required; no Python dependencies need to
-be installed with pip. This is a scripts-based GitHub project, not a PyPI package.
+Clone the repository. Python 3.10+ is required. The model manager and offline
+skill export use the standard library. Automatic Graphify setup creates its own
+environment and installs dependencies there. This is a scripts-based GitHub
+project, not a PyPI package.
 
 ```bash
 git clone https://github.com/adithyavemuri/LocalHarness.git
@@ -259,18 +316,13 @@ Press `Ctrl+C` to stop it.
 
 For a short operator-oriented version, see `BROWSER_GUIDE.md`.
 
-The [shared skills module](SKILLS.md) includes Graphify, Context7, Karpathy,
-Ian/Xiaohei illustrations, shared context, browser testing, RTK, code review,
-UI UX Pro Max and Mobbin design references. The UI pack includes offline design
-search and combined-package interface guidance.
-Native Codex/Claude/Gemini exports support selected skills and optional Linear/
-Playwright/Mobbin MCP configuration, plus a CodeRabbit pilot. Skill instructions load
-on demand. [Cline setup](integrations/cline/README.md) remains available;
-OpenCode provides the default local agent browser. The underlying llama.cpp
-browser remains text chat. Tool binaries, authentication and service enrollment
-are separate from skill export.
-Start with `python3 -m local_skills --workspace /path/to/project --dry-run`, or
-add `--skills-workspace /path/to/project` to a model-manager launch.
+The [shared skills guide](SKILLS.md) covers the full catalog above, native
+client setup, opt-outs and optional service connections. Set up tools explicitly
+with `python3 -m local_skills --workspace /path/to/project --client CLIENT`;
+low-level model launches reuse installed skills without bootstrapping Graphify.
+[Cline setup](integrations/cline/README.md) remains available. OpenCode supplies
+the default local agent browser; the underlying llama.cpp browser is text chat.
+Authentication, tool approval and service enrollment remain client-controlled.
 
 To open the browser automatically:
 
@@ -380,6 +432,8 @@ See `LIMITATIONS.md` for the complete supported boundary.
 
 The ignored `models/`, `runtime/`, `downloads/`, and `build/` directories are
 created locally and must not be uploaded to GitHub.
+This repo's own generated native-client skill copies, MCP settings and
+`.localharness/` state are ignored too; the canonical skill bundle is tracked.
 
 ## Upstream sources
 
@@ -392,6 +446,7 @@ created locally and must not be uploaded to GitHub.
 - Phi original: https://huggingface.co/microsoft/Phi-4-mini-instruct
 - Phi GGUF: https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF
 - Legacy GGUF: https://huggingface.co/Qwen/Qwen3-30B-A3B-GGUF
+- Skill sources, pinned resources and external runtimes: [SKILLS.md](SKILLS.md)
 
 ## Offline tests
 
@@ -428,3 +483,6 @@ performed on a Windows x64 machine; Linux tests do not certify Windows builds.
 The setup and launcher code in this repository is released under the
 [MIT License](LICENSE). Downloaded models and llama.cpp remain subject to their
 respective upstream licenses.
+Vendored skills retain their own licences: skill-creator is Apache-2.0;
+UI UX Pro Max, untangle-codebase and the OpenWorker builder resources are MIT.
+Their source revisions and file hashes are included beside each skill.

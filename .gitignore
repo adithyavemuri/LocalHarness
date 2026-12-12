@@ -5,3 +5,13 @@ runtime/
 logs/
 *.log
 __pycache__/
+/.claude/skills/
+/.agents/skills/
+/.localharness/
+/.mcp.json
+/.codex/config.toml
+/.gemini/settings.json
+/opencode.json
+/.cline/
+/.clinerules/
+/.opencode/

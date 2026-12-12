@@ -105,12 +105,19 @@ def configuration(workspace: Path, preset: str, base: str, contexts: dict[str, i
             "models": {key: {"name": selection(key)["name"], "limit": {
                 "context": context, "output": min(4096, context // 4)}} for key, context in contexts.items()},
         }},
-        "mcp": {"context7": {"type": "remote", "url": "https://mcp.context7.com/mcp",
-                               "enabled": True, "timeout": 10000}},
+        "mcp": {},
     }
+    from local_skills import installed_skill_names
+    skills = installed_skill_names(workspace)
+    if "context7" in skills:
+        config["mcp"]["context7"] = {"type": "remote", "url": "https://mcp.context7.com/mcp",
+                                     "enabled": True, "timeout": 10000}
     graphify = shutil.which("graphify-mcp")
     graph = workspace.resolve() / "graphify-out/graph.json"
-    if graphify and graph.is_file():
+    from local_skills.graphify_runtime import executable, graph_path
+    if executable("graphify-mcp").is_file() and graph_path(workspace).is_file():
+        graphify, graph = str(executable("graphify-mcp")), graph_path(workspace)
+    if "graphify" in skills and graphify and graph.is_file():
         config["mcp"]["graphify"] = {"type": "local", "command": [graphify, "--graph", str(graph)],
                                      "environment": {"GRAPHIFY_BACKEND": "none"}, "enabled": True}
     return config

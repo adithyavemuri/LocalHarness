@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/caldoai/skills",
+  "commit": "d5b68dace378219890d821adb3685538e2c69b04",
+  "files": {
+    "UPSTREAM-SKILL.md": {
+      "source": "skills/untangle-codebase/SKILL.md",
+      "sha256": "b4eb6b5130c38ca04532601e99d2d174cf4faa4df520b5b7ba609e8707e55761"
+    },
+    "LICENSE.txt": {
+      "source": "LICENSE",
+      "sha256": "cbe11503c54a6eeecf65772e66fbbca7a37750bff9812c742b11dca47ceb539c"
+    }
+  }
+}

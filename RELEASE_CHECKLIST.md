@@ -1,5 +1,12 @@
 # GitHub release checklist
 
+- [x] For this release, check README introduction/full skill catalog, setup
+  examples, affected client guides, changelog and GitHub About against the code.
+- [x] Exercise selected skills, remembered opt-outs, repeat setup and upgrades
+  with retained user instructions/settings. Separate real MCP tests from offline CI.
+- [x] Confirm agent/subagent instructions require documentation updates and
+  preserve user instructions and host permissions.
+
 - [x] Linux setup and launcher are documented.
 - [x] Windows x64 PowerShell setup and launcher are documented.
 - [x] Model files, compiled runtimes, build trees, and downloads are ignored.

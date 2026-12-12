@@ -12,9 +12,13 @@
 | Managed OpenCode Linux x64 | Pinned install; native ten-skill discovery and merged project MCP config verified |
 | Cline integration | Workspace skills/rules retained; IDE UI activation is not automated |
 | Codex / Claude Code / Gemini CLI | Native skill/config exports covered offline; authenticated sessions untested |
+| Automatic Graphify setup | Python 3.10-compatible pinned runtime/MCP, local-only project graph and generated client connections; see verification in SKILLS.md |
+| Context7 | Automatic selected-skill remote registration; no local runtime download; client approval/network required |
 | Linear / Playwright / CodeRabbit / RTK | Optional integration prepared; live workflows and savings unbenchmarked |
 | UI UX Pro Max | Pinned offline catalogs/search bundled; export and generation checked |
 | Mobbin | Optional native MCP configuration; authenticated service workflow untested |
+| Skill-creator / untangle-codebase / OpenWorker builder | Pinned upstream resources and local adapters; external OpenWorker runtime not installed |
+| Google Research PaperOrchestra | Integration workflow included; engine execution and model/literature services separate and untested |
 | OpenCode Windows x64 | Pinned installer path implemented; runtime validation deferred |
 
 Linux CI runs offline tests and entry-point checks. Windows CI parses PowerShell

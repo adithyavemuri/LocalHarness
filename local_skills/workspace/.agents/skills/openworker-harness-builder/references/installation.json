@@ -1,0 +1,6 @@
+{
+  "sdkVersion": "0.1.0-beta.6",
+  "source": "https://github.com/andrewyng/openworker",
+  "commit": "7225ff4f73e7602c2b6fd33c71b1fb8241fb8b49",
+  "note": "LocalHarness source-bundle metadata. SDK version follows the pinned skills/README.md; no SDK or runtime is installed by skill export."
+}

@@ -8,13 +8,15 @@ Use Cline as the agent client and the existing llama.cpp server for inference.
 The server's browser remains text chat. Cline supplies file, terminal and MCP
 tools under its own approval settings; no server agent flag needs changing.
 
-The pack contains compact local-model adapters for Graphify, Context7,
-Karpathy-inspired coding guidelines and Ian/Xiaohei illustration planning.
+The pack contains the [complete 14-skill catalog](../../README.md#all-included-skills),
+including Graphify, Context7, untangle-codebase, skill-creator, PaperOrchestra,
+OpenWorker harness-builder and UI UX Pro Max.
 The adapters are supplied by the model-independent [local_skills module](../../SKILLS.md),
 so Qwen, Gemma and Phi share the same skills when switching models.
 These are maintained adapters, not full copies of the upstream Claude/Codex
-plugins. They do not install runtimes, credentials, MCP connections or an image
-model. Source projects:
+plugins. Normal setup installs Graphify locally and builds this project's code
+graph; Cline MCP activation is a manual step. No credentials or image model
+are installed. Source projects:
 
 - https://github.com/Graphify-Labs/graphify
 - https://github.com/upstash/context7
@@ -30,12 +32,16 @@ python3 setup_cline.py --workspace /absolute/path/to/your/project --dry-run
 python3 setup_cline.py --workspace /absolute/path/to/your/project
 ```
 
-Windows: use `python` and a Windows workspace path. No pip dependencies or
-network requests are needed. The workspace must exist. The installer checks
+Windows: use `python` and a Windows workspace path. Normal setup needs network
+access for Graphify's package-local environment. Add `--offline` for an
+instruction-only export, or `--exclude-skills NAME ...` to opt out. The workspace
+must exist. The installer checks
 all destinations first and refuses conflicting files or symlinked destinations;
-identical files are kept on rerun. If `.clinerules` is an existing file, merge
+identical files are kept on rerun; `--update` backs up changed bundled skill files.
+If `.clinerules` is an existing file, merge
 the bundled rule into it and copy the other files manually. It never edits
-`AGENTS.md`, `CLAUDE.md`, VS Code settings or Cline's global MCP settings.
+VS Code settings or Cline's global MCP settings. It adds a bounded shared-policy
+link to AGENTS.md while retaining existing instructions.
 
 Files installed:
 
@@ -45,6 +51,8 @@ Files installed:
 .clinerules/10-local-skills.md
 .clinerules/20-shared-workflows.md
 .cline/local-models.mcp.example.json
+.cline/localharness.mcp.example.json
+AGENTS.md
 ```
 
 Cline discovers workspace skills in `.agents/skills/`. Open its Skills tab
@@ -88,18 +96,22 @@ setup. See [Cline's provider guide](https://docs.cline.bot/provider-config/opena
 The pack now also includes shared-context, browser-testing, RTK, code-review,
 UI UX Pro Max and Mobbin skills. For optional Linear/Playwright/Mobbin configuration, selective installation and
 the reviewer pilot, see [the universal skill guide](../../SKILLS.md). Cline's
-additional `.cline/localharness.mcp.example.json` is also a manual-merge example.
+additional `.cline/localharness.mcp.example.json` contains generated project paths
+and selected entries, and is still a manual-merge example.
 
 The copied `.cline/local-models.mcp.example.json` is a template, **not an
 automatically loaded workspace configuration**. In Cline, open MCP Servers →
 Configure → Configure MCP Servers. Merge the desired entries into its existing
 `mcpServers` object; preserve unrelated entries and existing credentials.
 
-- **Graphify:** use an already installed `graphify-mcp` executable, with an
+- **Graphify:** normal setup prepares the executable and project graph in the
+  generated `.cline/localharness.mcp.example.json`; prefer those concrete paths.
+  With the legacy template instead, use an already installed `graphify-mcp` executable, with an
   absolute path to this project's `graphify-out/graph.json`. Replace both
   template paths, then set `disabled` to `false`. A virtual environment path
   works on Linux or Windows; JSON paths on Windows can use forward slashes.
-  This repo does not install Graphify's separate dependencies. For an offline
+  Normal setup installs Graphify's dependencies in a dedicated local environment.
+  For an independently installed
   code graph, run `graphify extract . --code-only` from the target project with
   `GRAPHIFY_BACKEND=none` in the process environment. Existing graph creation
   should be an explicit action, not a side effect of launching chat.
@@ -110,7 +122,8 @@ Configure → Configure MCP Servers. Merge the desired entries into its existing
   this example and version control. Documentation queries leave the machine
   even though inference is local.
 
-Both entries start disabled and have an empty `autoApprove` list. Confirm that
+The legacy template entries start disabled with an empty `autoApprove` list;
+the generated example defines selected servers without bypassing approvals. Confirm that
 each enabled server connects and advertises its tools in Cline. This chat's MCP
 connections do not automatically become Cline connections. See
 [Cline MCP configuration](https://docs.cline.bot/mcp/mcp-overview).
